@@ -8,7 +8,7 @@ Repo: https://github.com/markosiilak/glad_widgets_drupal
 
 ## Nõuded
 
-- Drupal 9.4+, 10 või 11
+- Drupal 9.4+, 10, 11 või 12
 - Asutuse UUID ja (valikuline) API token Glad süsteemist
 
 ## Paigaldamine
@@ -22,6 +22,10 @@ git clone https://github.com/markosiilak/glad_widgets_drupal.git web/modules/cus
 Seejärel luba moodul:
 
 ```bash
+# Drupal 12
+vendor/bin/dr ex:install glad_widgets -y
+
+# Drupal 9–11
 drush pm:enable glad_widgets -y
 ```
 
@@ -77,7 +81,7 @@ dropdown-is ei näidata.
 5. Vajadusel piira nähtavus konkreetsetele lehtedele (nt `<front>` ainult
    esilehele).
 
-Näide (drush eval):
+Näide (Drupal 12: `vendor/bin/dr php:eval`, varasemad: `drush php:eval`):
 
 ```php
 $block = \Drupal\block\Entity\Block::create([
@@ -143,7 +147,7 @@ Repository: https://github.com/markosiilak/glad_widgets
 
 ## Requirements
 
-- Drupal 9.4+, 10, or 11
+- Drupal 9.4+, 10, 11, or 12
 - Institution UUID and (optional) API token from the Glad system
 
 ## Installation
@@ -157,6 +161,10 @@ git clone https://github.com/markosiilak/glad_widgets_drupal.git web/modules/cus
 Then enable the module:
 
 ```bash
+# Drupal 12
+vendor/bin/dr ex:install glad_widgets -y
+
+# Drupal 9–11
 drush pm:enable glad_widgets -y
 ```
 
@@ -199,7 +207,7 @@ The module list is loaded dynamically from the API endpoint `/api/admin/institut
 4. In the block settings, select which created widget to display from the dropdown.
 5. Optionally restrict visibility to specific pages (e.g. `<front>` for the front page only).
 
-Example (drush eval):
+Example (Drupal 12: `vendor/bin/dr php:eval`, earlier: `drush php:eval`):
 
 ```php
 $block = \Drupal\block\Entity\Block::create([
