@@ -97,16 +97,12 @@ class GladWidgetBlock extends BlockBase implements ContainerFactoryPluginInterfa
     $config = $this->configFactory->get('glad_widgets.settings');
     $uuid = $config->get('institution_uuid');
     $baseUrl = rtrim((string) $config->get('widget_base_url'), '/');
-    $token = $config->get('api_token');
 
     if (empty($uuid) || empty($baseUrl)) {
       return [];
     }
 
     $url = "{$baseUrl}/widget/institutions/{$uuid}/{$widget->getModule()}";
-    if (!empty($token)) {
-      $url .= '?token=' . rawurlencode($token);
-    }
 
     return [
       '#theme' => 'glad_widget',

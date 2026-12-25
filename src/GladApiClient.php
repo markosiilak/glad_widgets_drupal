@@ -13,18 +13,21 @@ use Psr\Log\LoggerInterface;
 class GladApiClient {
 
   /**
-   * Feature code => [sub-page, label].
+   * Sub-page => [label, feature codes]. Any one enabled code is enough.
+   *
+   * The first code is the current one in the Glad package system, the rest are
+   * older codes that some institutions still have.
    */
-  protected const FEATURE_MAP = [
-    'CATERING' => ['catering', 'Toitlustamine / menüü'],
-    'DIARY' => ['diary', 'Päevik'],
-    'STUDENTS' => ['students', 'Õpilased'],
-    'TIMETABLE' => ['timetable', 'Tunniplaan'],
-    'SUBJECTS' => ['subjects', 'Õppeained'],
-    'GROUPS' => ['groups', 'Rühmad'],
-    'CLASSES' => ['classes', 'Klassid'],
-    'GRADING' => ['grades', 'Hindamine'],
-    'EXAMS' => ['exams', 'Kontrolltööd'],
+  protected const MODULE_MAP = [
+    'catering' => ['Toitlustamine / menüü', ['CATERING_SYSTEM', 'CATERING']],
+    'diary' => ['Päevik', ['JOURNALING', 'DIARY']],
+    'students' => ['Õpilased', ['STUDENT_CLASSES', 'STUDENTS']],
+    'timetable' => ['Tunniplaan', ['SCHEDULE_PLANNING', 'TIMETABLE']],
+    'subjects' => ['Õppeained', ['ACADEMIC_STRUCTURE', 'SUBJECTS']],
+    'groups' => ['Rühmad', ['STUDENT_CLASSES', 'GROUPS']],
+    'classes' => ['Klassid', ['STUDENT_CLASSES', 'CLASSES']],
+    'grades' => ['Hindamine', ['GRADING_SYSTEM', 'GRADING']],
+    'exams' => ['Kontrolltööd', ['GRADING_SYSTEM', 'EXAMS']],
   ];
 
   public function __construct(
@@ -58,8 +61,8 @@ class GladApiClient {
     }
 
     $modules = [];
-    foreach (self::FEATURE_MAP as $code => [$subPage, $label]) {
-      if (!empty($features[$code])) {
+    foreach (self::MODULE_MAP as $subPage => [$label, $codes]) {
+      if (array_filter(array_intersect_key($features, array_flip($codes)))) {
         $modules[$subPage] = $label;
       }
     }
@@ -91,12 +94,7 @@ class GladApiClient {
    * Returns the human label for a module (sub-page) machine name.
    */
   public function getModuleLabel(string $subPage): string {
-    foreach (self::FEATURE_MAP as [$mappedSubPage, $label]) {
-      if ($mappedSubPage === $subPage) {
-        return $label;
-      }
-    }
-    return $subPage;
+    return self::MODULE_MAP[$subPage][0] ?? $subPage;
   }
 
 }

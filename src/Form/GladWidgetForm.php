@@ -99,13 +99,12 @@ class GladWidgetForm extends EntityForm {
     ];
     $form['preview']['frame_wrapper']['iframe'] = [
       '#type' => 'inline_template',
-      '#template' => '<iframe id="glad-widgets-preview-iframe" src="{{ src }}" width="100%" height="{{ height }}" frameborder="0" loading="lazy" data-base-url="{{ base_url }}" data-uuid="{{ uuid }}" data-token="{{ token }}"></iframe>',
+      '#template' => '<iframe id="glad-widgets-preview-iframe" src="{{ src }}" width="100%" height="{{ height }}" frameborder="0" loading="lazy" data-base-url="{{ base_url }}" data-uuid="{{ uuid }}"></iframe>',
       '#context' => [
-        'src' => $this->buildPreviewUrl($config->get('widget_base_url'), $config->get('institution_uuid'), $widget->getModule() ?: 'catering', $config->get('api_token')),
+        'src' => $this->buildPreviewUrl($config->get('widget_base_url'), $config->get('institution_uuid'), $widget->getModule() ?: 'catering'),
         'height' => $widget->getHeight() ?: 600,
         'base_url' => $config->get('widget_base_url'),
         'uuid' => $config->get('institution_uuid'),
-        'token' => $config->get('api_token'),
       ],
     ];
 
@@ -131,14 +130,11 @@ class GladWidgetForm extends EntityForm {
   /**
    * Builds a widget preview URL.
    */
-  protected function buildPreviewUrl(?string $baseUrl, ?string $uuid, string $subPage, ?string $token): string {
+  protected function buildPreviewUrl(?string $baseUrl, ?string $uuid, string $subPage): string {
     if (empty($baseUrl) || empty($uuid)) {
       return 'about:blank';
     }
     $url = rtrim($baseUrl, '/') . "/widget/institutions/{$uuid}/{$subPage}";
-    if (!empty($token)) {
-      $url .= '?token=' . rawurlencode($token);
-    }
     return $url;
   }
 

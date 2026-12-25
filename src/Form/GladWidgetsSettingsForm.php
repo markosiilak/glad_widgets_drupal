@@ -11,7 +11,10 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  */
 class GladWidgetsSettingsForm extends ConfigFormBase {
 
-  const UUID_PATTERN = '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i';
+  /**
+   * Institution IDs are either UUIDs or CUIDs.
+   */
+  const UUID_PATTERN = '/^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|c[a-z0-9]{24})$/i';
 
   public function __construct(
     $configFactory,
@@ -136,8 +139,7 @@ class GladWidgetsSettingsForm extends ConfigFormBase {
         'src' => $this->buildPreviewUrl(
           $config->get('widget_base_url'),
           $config->get('institution_uuid'),
-          $previewSubPage,
-          $config->get('api_token')
+          $previewSubPage
         ),
         'height' => $config->get('default_height') ?: 600,
         'base_url' => $config->get('widget_base_url'),
@@ -183,14 +185,11 @@ class GladWidgetsSettingsForm extends ConfigFormBase {
   /**
    * Builds a widget preview URL.
    */
-  protected function buildPreviewUrl(?string $baseUrl, ?string $uuid, string $subPage, ?string $token): string {
+  protected function buildPreviewUrl(?string $baseUrl, ?string $uuid, string $subPage): string {
     if (empty($baseUrl) || empty($uuid)) {
       return 'about:blank';
     }
     $url = rtrim($baseUrl, '/') . "/widget/institutions/{$uuid}/{$subPage}";
-    if (!empty($token)) {
-      $url .= '?token=' . rawurlencode($token);
-    }
     return $url;
   }
 

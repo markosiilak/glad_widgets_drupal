@@ -17,20 +17,15 @@
     var baseUrl = iframe.dataset.baseUrl;
     var uuid = iframe.dataset.uuid;
     var subPage = iframe.dataset.subPage || 'catering';
-    var token = iframe.dataset.token;
     var height = iframe.getAttribute('height');
 
     var uuidField = document.querySelector('[data-preview-field="uuid"]');
-    var tokenField = document.querySelector('[data-preview-field="token"]');
     var baseUrlField = document.querySelector('[data-preview-field="base_url"]');
     var subPageField = document.querySelector('[data-preview-field="sub_page"]');
     var heightField = document.querySelector('[data-preview-field="height"]');
 
     if (uuidField) {
       uuid = uuidField.value;
-    }
-    if (tokenField) {
-      token = tokenField.value;
     }
     if (baseUrlField) {
       baseUrl = baseUrlField.value;
@@ -48,9 +43,6 @@
     }
 
     var url = baseUrl.replace(/\/$/, '') + '/widget/institutions/' + uuid + '/' + subPage;
-    if (token) {
-      url += '?token=' + encodeURIComponent(token);
-    }
 
     iframe.src = url;
     if (height) {
