@@ -15,9 +15,10 @@ class GladWidgetsSettingsForm extends ConfigFormBase {
 
   public function __construct(
     $configFactory,
+    $typedConfigManager,
     protected \Drupal\glad_widgets\GladApiClient $apiClient,
   ) {
-    parent::__construct($configFactory);
+    parent::__construct($configFactory, $typedConfigManager);
   }
 
   /**
@@ -26,6 +27,7 @@ class GladWidgetsSettingsForm extends ConfigFormBase {
   public static function create(ContainerInterface $container) {
     return new static(
       $container->get('config.factory'),
+      $container->get('config.typed'),
       $container->get('glad_widgets.api_client'),
     );
   }
